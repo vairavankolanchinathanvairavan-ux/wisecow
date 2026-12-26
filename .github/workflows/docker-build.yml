@@ -25,6 +25,15 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push image
+                - name: Build and push image
+          uses: docker/build-push-action@v6
+          with:
+            context: .
+            platforms: linux/amd64
+            push: true
+            tags: |
+              vairavank87/wisecow:latest
+              vairavank87/wisecow:${{ github.sha }}
         uses: docker/build-push-action@v6
         with:
           context: .
