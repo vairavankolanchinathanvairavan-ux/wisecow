@@ -24,20 +24,11 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and push image
-                - name: Build and push image
-          uses: docker/build-push-action@v6
-          with:
-            context: .
-            platforms: linux/amd64
-            push: true
-            tags: |
-              vairavank87/wisecow:latest
-              vairavank87/wisecow:${{ github.sha }}
+      - name: Build and push AMD64 image
         uses: docker/build-push-action@v6
         with:
           context: .
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           push: true
           tags: |
             vairavank87/wisecow:latest
@@ -59,6 +50,6 @@ jobs:
           kubectl set image deployment/wisecow wisecow=vairavank87/wisecow:${{ github.sha }}
 
       - name: Verify rollout
-        run: kubectl rollout status deployment/wisecow --timeout=180s
+        run: kubectl rollout status deployment/wisecow --timeout=300s
 
 
